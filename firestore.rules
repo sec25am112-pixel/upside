@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: messages
+    // Document ID: auto-generated
+    // Fields:
+    //   - text: string (required, 1-500 chars)
+    //   - senderId: string (required, UID)
+    //   - senderEmail: string (required, email)
+    //   - targetEmail: string (required, email)
+    //   - createdAt: timestamp (required)
+    //   - processed: boolean (optional)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() &&
+        (request.auth.token.email == "sec25am112@sairamtap.edu.in" && request.auth.token.email_verified == true);
+    }
+    
+    function isValidMessage(data) {
+      return data.keys().hasAll(['text', 'senderId', 'senderEmail', 'targetEmail', 'createdAt']) &&
+             data.text is string && data.text.size() > 0 && data.text.size() <= 500 &&
+             data.senderId == request.auth.uid &&
+             data.senderEmail == request.auth.token.email &&
+             data.targetEmail is string && data.targetEmail.size() > 0 &&
+             data.createdAt is timestamp;
+    }
+
+    match /messages/{messageId} {
+      // Users can only read messages sent TO them
+      allow read: if isAuthenticated() && (request.auth.token.email == resource.data.targetEmail || isAdmin());
+      
+      // Anyone authenticated can create a message
+      allow create: if isAuthenticated() && isValidMessage(request.resource.data);
+      
+      // Only admins can delete or update (e.g., mark as processed)
+      allow update, delete: if isAdmin();
+    }
+  }
+}

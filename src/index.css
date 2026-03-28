@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&display=swap');
+
+@theme {
+  --font-creepster: "Creepster", system-ui, sans-serif;
+  --font-special-elite: "Special Elite", system-ui, sans-serif;
+  --color-upside-down-bg: #0a0804;
+  --color-wood: #1a1208;
+  --color-blood-red: #ff2200;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-upside-down-bg);
+    color: #fff;
+    font-family: var(--font-special-elite);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-creepster);
+  }
+}
+
+@layer components {
+  .wood-panel {
+    background-color: var(--color-wood);
+    background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
+    border: 2px solid #2a1e0d;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+  }
+
+  .wallpaper {
+    background-color: #2a0a0a;
+    background-image: url("https://www.transparenttextures.com/patterns/vintage-wallpaper.png");
+    opacity: 0.3;
+  }
+
+  .vignette {
+    box-shadow: inset 0 0 200px rgba(0,0,0,0.9);
+  }
+
+  .flicker {
+    animation: flicker 0.15s infinite alternate;
+  }
+
+  .crt-static {
+    background: repeating-radial-gradient(#000 0 0.0001%,#fff 0 0.0002%) 50% 0/2500px 2500px,
+                repeating-conic-gradient(#000 0 0.0001%,#fff 0 0.0002%) 50% 50%/2500px 2500px;
+    background-blend-mode: difference;
+    animation: static 0.2s infinite alternate;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+}
+
+@keyframes flicker {
+  0% { opacity: 0.9; }
+  100% { opacity: 1; }
+}
+
+@keyframes static {
+  100% { background-position: 50% 0, 51% 51%; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { text-shadow: 0 0 10px #ff2200, 0 0 20px #ff2200; }
+  50% { text-shadow: 0 0 20px #ff2200, 0 0 40px #ff2200, 0 0 60px #ff2200; }
+}
+
+.title-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+.bulb-glow {
+  filter: drop-shadow(0 0 15px currentColor) drop-shadow(0 0 30px currentColor);
+}
+
+.typewriter {
+  overflow: hidden;
+  border-right: .15em solid orange;
+  white-space: nowrap;
+  margin: 0 auto;
+  letter-spacing: .15em;
+  animation: 
+    typing 3.5s steps(40, end),
+    blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: orange; }
+}
+

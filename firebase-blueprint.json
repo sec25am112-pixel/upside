@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Message": {
+      "title": "Message",
+      "description": "A message sent through the light wall.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The content of the message."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "The UID of the sender."
+        },
+        "senderEmail": {
+          "type": "string",
+          "description": "The email of the sender."
+        },
+        "targetEmail": {
+          "type": "string",
+          "description": "The email of the intended receiver."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the message was sent."
+        },
+        "processed": {
+          "type": "boolean",
+          "description": "Whether the receiver has processed this message."
+        }
+      },
+      "required": ["text", "senderId", "senderEmail", "targetEmail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Collection of messages sent through the communicator."
+    }
+  }
+}
